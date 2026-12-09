@@ -155,3 +155,27 @@ C4 won round 1 (22/25). One substantive change in round 2:
   155 字符、单行、与定稿句逐字一致。
 - 负向测试：200 字符行、空行、含换行行均被拒绝（exit 1，
   报错信息明确）；合法行正常通过。
+
+## 修复轮次（README 徽章与 About）（2026-12-09）
+
+提交被拒（HTTP 422，`repo_readme` 与 `repo_about` 两项失败；
+此次拒收不计入当日提交次数）。修复内容：
+
+- **README.md 按官方模板重写**（commit `3741319`）：
+  三个 make.fun 实时徽章（bounty / rank / reward，owner 与
+  repo 已代入）与 bounty 页链接、页脚 make.fun 链接均按模板
+  原样保留；`{referral_code}` 无已知值，页脚链接去掉
+  `?ref={referral_code}` 一段，保留 utm 参数。定稿句一字未改，
+  `main.py` 未动（与 `5f9b174` 相比 `main.py` diff 为空）。
+- **仓库 About 设置**（`gh repo edit`，exit 0）：
+  description 169 字符（≤ 244）；homepage 为 bounty 页；
+  topics 为 `makefun`、`ai-agents`、`bounties`、`growth`。
+
+验证（2026-12-09）：
+
+- README 含 3 个 `make.fun/badge/` 链接、3 处 bounty 页链接，
+  无 `ref=` 残留。
+- `gh repo view` 核对：description、homepageUrl、4 个 topics
+  均与模板一致。
+- `git push origin master:main` 成功，远程 main 已更新到
+  `37413197d513f51cbcda93fac74f80138488f2d5`。
